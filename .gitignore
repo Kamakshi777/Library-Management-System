@@ -1,0 +1,17 @@
+# Eclipse specific
+.project
+.classpath
+.settings/
+
+# Maven target directory
+target/
+
+# Logs
+logs/
+
+# OS / IDE
+.DS_Store
+*.iml
+
+# Misc
+*.log

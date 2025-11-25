@@ -1,0 +1,33 @@
+<configuration>
+
+    <!-- Suppress only Hikari logs -->
+    <logger name="com.zaxxer.hikari" level="OFF" additivity="false" />
+
+    <!-- Log application code explicitly -->
+    <logger name="com.library" level="ALL" />
+    <logger name="com.dao" level="ALL"  />
+    <logger name="com.service" level="ALL"/>
+
+    <!-- File Appender -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/lms.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Console Appender -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Root logger (everything not explicitly listed) -->
+    <root level="INFO">
+        <appender-ref ref="FILE" />
+        <appender-ref ref="STDOUT" />
+    </root>
+
+</configuration>
